@@ -14,56 +14,38 @@ import TeamMembers from "./pages/TeamMembers";
 
 function App() {
 
-    const user = localStorage.getItem("user");
-     const [mobileOpen, setMobileOpen] = useState(false);
+    const [user, setUser] = useState(() => localStorage.getItem("user"));
+    const [mobileOpen, setMobileOpen] = useState(false);
 
     return (
-        <div className="flex h-screen overflow-hidden">
+        <div className="flex h-[100dvh] overflow-hidden bg-[#FAF6EE]">
 
             <Sidebar
                 mobileOpen={mobileOpen}
                 setMobileOpen={setMobileOpen}
+                user={user}
+                setUser={setUser}
             />
 
             <button
-            onClick={() => setMobileOpen(true)}
-            className="md:hidden fixed top-4 left-4 z-30 bg-orange-500 text-white p-2 rounded-lg"
-        >
-            ☰
-        </button>
+                onClick={() => setMobileOpen(true)}
+                className="md:hidden fixed top-4 left-4 z-30 bg-[#EC0033] text-white border-2 border-[#141010] w-10 h-10 flex items-center justify-center rounded-lg hover:bg-[#141010] transition"
+            >
+                ☰
+            </button>
 
-            <div className="flex-1 h-screen overflow-y-auto p-4">
-
-                {user && (
-                    <div className="flex justify-end items-center gap-3 mb-4">
-
-                        <span className="font-semibold text-orange-600">
-                            👤 {user}
-                        </span>
-
-                        <button
-                            onClick={() => {
-                                localStorage.removeItem("user");
-                                window.location.reload();
-                            }}
-                            className="bg-red-500 text-white px-3 py-1 rounded-lg"
-                        >
-                            Logout
-                        </button>
-
-                    </div>
-                )}
+            <div className="flex-1 min-w-0 overflow-y-auto p-4 pt-16 md:pt-4">
 
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/projects" element={<Projects />} />
-                    <Route path="/login" element={<Login />} />
+                    <Route path="/login" element={<Login setUser={setUser} />} />
                     <Route path="/CreateProject" element={<CreateProject />} />
-                    <Route path="/MyApplication"
+                    <Route
+                        path="/MyApplication"
                         element={<MyApplications />}
                     />
-                    <Route path="/project/:id" element={<ProjectDetails />}
-                        />
+                    <Route path="/project/:id" element={<ProjectDetails />} />
                     <Route path="/applications" element={<Applications />} />
                     <Route path="/team" element={<TeamMembers />} />
                 </Routes>
@@ -73,5 +55,5 @@ function App() {
         </div>
     );
 }
-export default App;
 
+export default App;

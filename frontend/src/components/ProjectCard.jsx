@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import API_BASE_URL from "../api";
 
@@ -60,26 +59,26 @@ function ProjectCard({
     }, [applications]);
 
     useEffect(() => {
-    const fetchTeamMembers = async () => {
-        try {
-            const response = await fetch(
-                `${API_BASE_URL}/teams/project/${project.id}/members`
-            );
+        const fetchTeamMembers = async () => {
+            try {
+                const response = await fetch(
+                    `${API_BASE_URL}/teams/project/${project.id}/members`
+                );
 
-            if (!response.ok) {
-                throw new Error("Failed to fetch team members");
+                if (!response.ok) {
+                    throw new Error("Failed to fetch team members");
+                }
+
+                const data = await response.json();
+                setTeamMembers(data);
+            } catch (error) {
+                console.error("Error fetching team members:", error);
+                setTeamMembers([]);
             }
+        };
 
-            const data = await response.json();
-            setTeamMembers(data);
-        } catch (error) {
-            console.error("Error fetching team members:", error);
-            setTeamMembers([]);
-        }
-    };
-
-    fetchTeamMembers();
-}, [project.id]);
+        fetchTeamMembers();
+    }, [project.id]);
 
     const skills =
         typeof project.skillName === "string"
@@ -96,26 +95,26 @@ function ProjectCard({
         app => app.status?.toUpperCase() === "PENDING"
     );
 
-    
     return (
-        <div className="bg-white rounded-2xl shadow-md hover:shadow-lg transition p-6 md:p-8 max-w-3xl w-full mx-auto">
+        <div className="bg-white border-2 border-[#141010] rounded-2xl hover:shadow-[8px_8px_0_#EC0033] transition p-6 md:p-8 max-w-3xl w-full mx-auto">
 
             <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-6">
 
                 <div className="flex-1">
-                    <h2 className="text-2xl font-bold text-orange-600">
+                    <h2 className="text-2xl font-extrabold text-[#141010]">
                         🚀 {project.projectName}
                     </h2>
+                    <div className="w-12 h-1.5 bg-[#EC0033] mt-2"></div>
 
-                    <p className="text-sm text-gray-500 mt-2">
+                    <p className="text-sm text-[#141010]/60 mt-3">
                         Created by: 👤 {project.ownerName}
                     </p>
 
-                    <p className="text-sm text-gray-500 mt-1">
+                    <p className="text-sm text-[#141010]/60 mt-1">
                         {project.createdAt}
                     </p>
 
-                    <p className="text-gray-600 mt-3 max-w-lg leading-relaxed">
+                    <p className="text-[#141010]/70 mt-3 max-w-lg leading-relaxed">
                         {project.description}
                     </p>
                 </div>
@@ -123,8 +122,8 @@ function ProjectCard({
                 <span
                     className={
                         project.status?.toUpperCase() === "OPEN"
-                            ? "bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap"
-                            : "bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-medium whitespace-nowrap"
+                            ? "border-2 border-[#141010] text-[#141010] px-3 py-1 rounded-md text-xs font-bold tracking-wider whitespace-nowrap"
+                            : "bg-[#EC0033] text-white border-2 border-[#EC0033] px-3 py-1 rounded-md text-xs font-bold tracking-wider whitespace-nowrap"
                     }
                 >
                     {project.status}
@@ -134,21 +133,21 @@ function ProjectCard({
 
             <div className="mt-6">
 
-                <p className="text-gray-500 text-sm font-medium mb-3">
+                <p className="text-[#141010] text-sm font-bold tracking-widest uppercase mb-3">
                     Required Skills
                 </p>
 
                 <div className="flex flex-wrap gap-2">
 
                     {skills.length === 0 ? (
-                        <p className="text-gray-400 text-sm">
+                        <p className="text-[#141010]/50 text-sm">
                             No Skills Added
                         </p>
                     ) : (
                         skills.map((skill, i) => (
                             <span
                                 key={i}
-                                className="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-sm"
+                                className="bg-[#FAF6EE] border-2 border-[#141010] text-[#141010] px-3 py-1 rounded-md text-sm font-medium"
                             >
                                 {skill}
                             </span>
@@ -159,42 +158,42 @@ function ProjectCard({
 
             </div>
 
-            <div className="mt-6 border-t border-gray-200 pt-5 flex flex-wrap gap-x-8 gap-y-2">
+            <div className="mt-6 border-t-2 border-[#141010] pt-5 flex flex-wrap gap-x-8 gap-y-2">
 
-                <p className="text-gray-700 font-medium">
-                    👥 {pendingApplications.length} Applicants
+                <p className="text-[#141010] font-bold">
+                    👥 <span className="text-[#EC0033]">{pendingApplications.length}</span> Applicants
                 </p>
 
-                <p className="text-gray-700 font-medium">
-                    👨‍💻 {teamMembers.length} Team Members
+                <p className="text-[#141010] font-bold">
+                    👨‍💻 <span className="text-[#EC0033]">{teamMembers.length}</span> Team Members
                 </p>
 
             </div>
 
             <div className="mt-6">
 
-                <h3 className="font-semibold text-gray-800 mb-3">
+                <h3 className="text-[#141010] text-sm font-bold tracking-widest uppercase mb-3">
                     Applicants
                 </h3>
 
                 {pendingApplications.length === 0 ? (
-                    <p className="text-gray-400 text-sm">
+                    <p className="text-[#141010]/50 text-sm">
                         No applicants yet
                     </p>
                 ) : (
                     pendingApplications.map(application => (
                         <div
                             key={application.id}
-                            className="flex justify-between items-center gap-3 bg-gray-50 rounded-lg p-3 mb-2"
+                            className="flex justify-between items-center gap-3 bg-[#FAF6EE] border-2 border-[#141010] rounded-lg p-3 mb-2"
                         >
-                            <span className="text-gray-700">
+                            <span className="text-[#141010] font-medium">
                                 👤 {userNames[application.studentId] || `Student ${application.studentId}`}
                             </span>
 
                             {isOwner && (
                                 <button
                                     onClick={() => acceptApplicant(application.id)}
-                                    className="bg-green-500 text-white px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-green-600 transition"
+                                    className="bg-[#EC0033] text-white px-4 py-1.5 rounded-lg text-sm font-semibold border-2 border-[#EC0033] hover:bg-[#141010] hover:border-[#141010] transition"
                                 >
                                     Accept
                                 </button>
@@ -207,17 +206,17 @@ function ProjectCard({
 
             <div className="mt-6">
 
-                <p className="font-semibold text-gray-800 mb-3">
+                <p className="text-[#141010] text-sm font-bold tracking-widest uppercase mb-3">
                     Team Members
                 </p>
 
                 {teamMembers.length === 0 ? (
-                    <p className="text-gray-400 text-sm">
+                    <p className="text-[#141010]/50 text-sm">
                         No team members yet
                     </p>
                 ) : (
                     teamMembers.map(member => (
-                        <p key={member.id} className="text-gray-700 mb-1">
+                        <p key={member.id} className="text-[#141010] font-medium mb-1">
                             👨‍💻 {member.studentName}
                         </p>
                     ))
@@ -230,7 +229,7 @@ function ProjectCard({
                 {!isOwner && (
                     <button
                         onClick={() => applyProject(project.id)}
-                        className="w-full bg-orange-500 text-white py-3 rounded-lg font-medium shadow-sm hover:bg-orange-600 transition"
+                        className="w-full bg-[#EC0033] text-white py-3 rounded-lg font-bold tracking-wide border-2 border-[#EC0033] hover:bg-[#141010] hover:border-[#141010] transition"
                     >
                         Apply
                     </button>
@@ -244,21 +243,21 @@ function ProjectCard({
                     <>
                         <button
                             onClick={() => Update(index)}
-                            className="flex-1 border border-orange-500 text-orange-500 py-2.5 rounded-lg font-medium hover:bg-orange-100 transition"
+                            className="flex-1 border-2 border-[#141010] text-[#141010] py-2.5 rounded-lg font-semibold hover:bg-[#141010] hover:text-white transition"
                         >
                             Edit
                         </button>
 
                         <button
                             onClick={() => changeStatus(index)}
-                            className="flex-1 border border-orange-500 text-orange-500 py-2.5 rounded-lg font-medium hover:bg-orange-100 transition"
+                            className="flex-1 border-2 border-[#141010] text-[#141010] py-2.5 rounded-lg font-semibold hover:bg-[#141010] hover:text-white transition"
                         >
                             Status
                         </button>
 
                         <button
                             onClick={() => Delete(index)}
-                            className="flex-1 bg-red-500 text-white py-2.5 rounded-lg font-medium hover:bg-red-600 transition"
+                            className="flex-1 bg-[#EC0033] text-white py-2.5 rounded-lg font-semibold border-2 border-[#EC0033] hover:bg-[#141010] hover:border-[#141010] transition"
                         >
                             Delete
                         </button>

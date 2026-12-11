@@ -59,7 +59,6 @@ const openProjects = projects.filter(
     project => project.status?.toUpperCase() === "OPEN"
 ).length;
 
-const currentUser = localStorage.getItem("user");
 
 const currentStudentId = Number(localStorage.getItem("studentId"));
 
@@ -67,190 +66,147 @@ const myProjects = projects.filter(
     project => Number(project.ownerId) === currentStudentId
 );
   return (
-    <div className="flex justify-center min-h-screen bg-orange-50 px-4 py-10">
+  <div className="flex justify-center min-h-screen bg-[#FAF6EE] px-4 py-10">
+    <div className="text-center w-full max-w-5xl">
 
-      <div className="text-center w-full max-w-5xl">
-
-        <h1 className="text-5xl md:text-6xl font-bold text-orange-600">
-          TEVORA
-        </h1>
-        <p className="text-lg text-orange-700 mt-3">
-          Welcome, {currentUser || "Guest"} 
-       </p>
-
-        <p className="text-xl md:text-2xl font-medium text-gray-700 mt-6">
-          Find. Collaborate. Build.
-        </p>
-
-        <p className="text-gray-600 mt-4 max-w-2xl mx-auto leading-relaxed">
-          Connect with students, discover exciting projects,
-          build strong teams, and turn ideas into reality.
-        </p>
-
-
-        <div className="flex flex-wrap justify-center gap-4 mt-8">
-
-          <Link
-            to="/projects"
-            className="bg-orange-500 text-white px-6 py-3 rounded-lg shadow-sm hover:bg-orange-600 transition"
-          >
-            Browse Projects
-          </Link>
-
-          <Link
-            to="/CreateProject"
-            className="border border-orange-500 text-orange-500 px-6 py-3 rounded-lg hover:bg-orange-100 transition"
-          >
-            Create Project
-          </Link>
-
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-16">
-
-        <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
-          <h2 className="text-3xl font-bold text-orange-600">
-            {totalApplicant}+
-          </h2>
-          <p className="text-gray-600 mt-2">
-            Applicants
-          </p>
-        </div>
-
-        <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
-          <h2 className="text-3xl font-bold text-orange-600">
-            {totalProject}
-          </h2>
-          <p className="text-gray-600 mt-2">
-            Projects
-          </p>
-        </div>
-
-        <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
-          <h2 className="text-3xl font-bold text-orange-600">
-            {totalTeamMembers}
-          </h2>
-          <p className="text-gray-600 mt-2">
-            Team Members
-          </p>
-        </div>
-        <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
-          <h2 className="text-3xl font-bold text-orange-600">
-            {openProjects}
-          </h2>
-          <p className="text-gray-600 mt-2">
-            Open Project
-          </p>
-        </div>
-
+      {/* HERO */}
+      <div className="flex justify-center gap-2 mb-6">
+        <span className="bg-[#EC0033] text-white text-sm font-bold tracking-widest px-4 py-1.5 rounded-md">
+          STUDENTS
+        </span>
+        <span className="border-2 border-[#141010] text-[#141010] text-sm font-bold tracking-widest px-4 py-1.5 rounded-md">
+          2026
+        </span>
       </div>
+
+      <h1 className="text-5xl md:text-7xl font-extrabold text-[#141010] tracking-tight">
+        TEVORA
+      </h1>
+      <div className="w-20 h-2 bg-[#141010] mx-auto mt-4"></div>
+
+      <p className="text-xl md:text-2xl font-bold text-[#141010] mt-6">
+        Find. Collaborate. Build.
+      </p>
+
+      <p className="text-[#141010]/70 mt-4 max-w-2xl mx-auto leading-relaxed">
+        Connect with students, discover exciting projects,
+        build strong teams, and turn ideas into reality.
+      </p>
+
+      <div className="flex flex-wrap justify-center gap-4 mt-8">
+        <Link
+          to="/projects"
+          className="bg-[#EC0033] text-white font-semibold px-6 py-3 rounded-lg border-2 border-[#EC0033] hover:bg-[#141010] hover:border-[#141010] transition"
+        >
+          Browse Projects
+        </Link>
+
+        <Link
+          to="/CreateProject"
+          className="border-2 border-[#141010] text-[#141010] font-semibold px-6 py-3 rounded-lg hover:bg-[#141010] hover:text-white transition"
+        >
+          Create Project
+        </Link>
+      </div>
+
+      {/* STATS */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-16">
+        {[
+          { value: `${totalApplicant}+`, label: "Applicants" },
+          { value: totalProject, label: "Projects" },
+          { value: totalTeamMembers, label: "Team Members" },
+          { value: openProjects, label: "Open Project" },
+        ].map((item, i) => (
+          <div
+            key={i}
+            className="bg-white p-6 rounded-xl border-2 border-[#141010] hover:-translate-y-1 hover:shadow-[6px_6px_0_#EC0033] transition"
+          >
+            <h2 className="text-3xl font-extrabold text-[#EC0033]">
+              {item.value}
+            </h2>
+            <p className="text-[#141010]/70 font-medium mt-2">{item.label}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* WHY USE */}
       <div className="mt-20">
+        <h2 className="text-2xl md:text-4xl font-extrabold text-[#141010]">
+          Why Use Student Project Hub?
+        </h2>
+        <div className="w-16 h-1.5 bg-[#EC0033] mx-auto mt-3"></div>
 
-    <h2 className="text-2xl md:text-3xl font-bold text-center text-orange-600">
-      Why Use Student Project Hub?
-    </h2>
-
-    <div className="grid md:grid-cols-3 gap-6 mt-8">
-
-      <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
-        <h3 className="text-xl font-semibold">
-          🔍 Find Projects
-        </h3>
-
-        <p className="text-gray-600 mt-2 leading-relaxed">
-          Discover projects that match your skills and interests.
-        </p>
+        <div className="grid md:grid-cols-3 gap-6 mt-8">
+          {[
+            { title: "🔍 Find Projects", text: "Discover projects that match your skills and interests." },
+            { title: "🤝 Build Teams", text: "Connect with students and form strong project teams." },
+            { title: "🏆 Gain Experience", text: "Work on real projects and improve your portfolio." },
+          ].map((card, i) => (
+            <div
+              key={i}
+              className="bg-white p-6 rounded-xl border-2 border-[#141010] text-left hover:-translate-y-1 hover:shadow-[6px_6px_0_#141010] transition"
+            >
+              <h3 className="text-xl font-bold text-[#141010]">{card.title}</h3>
+              <p className="text-[#141010]/70 mt-2 leading-relaxed">{card.text}</p>
+            </div>
+          ))}
+        </div>
       </div>
 
-      <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
-        <h3 className="text-xl font-semibold">
-          🤝 Build Teams
-        </h3>
+      {/* MY PROJECTS */}
+      <div className="mt-20">
+        <h2 className="text-2xl md:text-4xl font-extrabold text-[#141010]">
+          My Projects
+        </h2>
+        <div className="w-16 h-1.5 bg-[#EC0033] mx-auto mt-3"></div>
 
-        <p className="text-gray-600 mt-2 leading-relaxed">
-          Connect with students and form strong project teams.
-        </p>
-      </div>
-
-      <div className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
-        <h3 className="text-xl font-semibold">
-          🏆 Gain Experience
-        </h3>
-
-        <p className="text-gray-600 mt-2 leading-relaxed">
-          Work on real projects and improve your portfolio.
-        </p>
-      </div>
-      
-
-  </div>
-  <div className="mt-20">
-
-    <h2 className="text-2xl md:text-3xl font-bold text-orange-600 text-center">
-        My Projects
-    </h2>
-
-    <div className="gap-4 mt-8 max-w-3xl mx-auto text-left" >
-
-        {myProjects.length === 0 ? (
-
-            <p className="text-center text-gray-500 bg-white p-6 rounded-xl shadow-sm">
-                No Projects Created Yet
+        <div className="mt-8 max-w-3xl mx-auto text-left">
+          {myProjects.length === 0 ? (
+            <p className="text-center text-[#141010]/60 bg-white p-6 rounded-xl border-2 border-dashed border-[#141010]">
+              No Projects Created Yet
             </p>
-
-        ) : (
-
+          ) : (
             myProjects.map((project) => (
               <div
-                  key={project.id}
-                  className="bg-white p-5 rounded-xl shadow-md hover:shadow-lg transition mb-4"
+                key={project.id}
+                className="bg-white p-5 rounded-xl border-2 border-[#141010] hover:shadow-[6px_6px_0_#EC0033] transition mb-4"
               >
-                  <h3 className="font-bold text-lg text-orange-600">
-                      🚀 {project.projectName}
-                  </h3>
+                <h3 className="font-bold text-lg text-[#141010]">
+                  🚀 {project.projectName}
+                </h3>
 
-                  <p className="text-gray-600 mt-2">
-                      Status: {project.status}
-                  </p>
+                <span className="inline-block mt-2 bg-[#EC0033] text-white text-xs font-bold tracking-wider px-3 py-1 rounded-md">
+                  {project.status}
+                </span>
 
-                  <p className="text-sm text-gray-500 mt-1">
-                      Created: {project.createdAt}
-                  </p>
-
+                <p className="text-sm text-[#141010]/60 mt-2">
+                  Created: {project.createdAt}
+                </p>
               </div>
-          ))
-        )}
-
+            ))
+          )}
+        </div>
       </div>
 
-      </div>
-        <div className="text-center mt-20 bg-white rounded-2xl shadow-md px-6 py-12">
-
-        <h2 className="text-2xl md:text-3xl font-bold text-orange-600">
+      {/* CTA */}
+      <div className="text-center mt-20 bg-[#EC0033] rounded-2xl px-6 py-12">
+        <h2 className="text-2xl md:text-4xl font-extrabold text-white">
           Ready to Build Something Amazing?
         </h2>
 
-        <p className="text-gray-600 mt-3 max-w-xl mx-auto">
+        <p className="text-white/90 mt-3 max-w-xl mx-auto">
           Join projects, find teammates, and bring ideas to life.
         </p>
 
         <Link
           to="/CreateProject"
-          className="inline-block mt-6 bg-orange-500 text-white px-8 py-3 rounded-lg shadow-sm hover:bg-orange-600 transition"
+          className="inline-block mt-6 bg-[#141010] text-white font-semibold px-8 py-3 rounded-lg hover:bg-white hover:text-[#141010] transition"
         >
           Get Started
         </Link>
-
       </div>
-
-</div>
-
-      </div>
-      
 
     </div>
-  );
-}
-
+  </div>
+)}
 export default Home;
-

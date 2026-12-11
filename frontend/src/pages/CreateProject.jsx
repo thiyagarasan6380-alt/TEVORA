@@ -236,27 +236,37 @@ function CreateProject() {
     }
 
     return (
-        <div className="min-h-screen bg-orange-50 px-4 py-10">
+        <div className="min-h-screen bg-[#FAF6EE] px-4 py-10">
             <div className="max-w-5xl mx-auto">
 
                 <div className="text-center mb-10">
-                    <h1 className="text-4xl md:text-5xl font-bold text-orange-600">
+                    <div className="flex justify-center gap-2 mb-6">
+                        <span className="bg-[#EC0033] text-white text-sm font-bold tracking-widest px-4 py-1.5 rounded-md">
+                            STUDENTS
+                        </span>
+                        <span className="border-2 border-[#141010] text-[#141010] text-sm font-bold tracking-widest px-4 py-1.5 rounded-md">
+                            2026
+                        </span>
+                    </div>
+
+                    <h1 className="text-4xl md:text-6xl font-extrabold text-[#141010] tracking-tight">
                         Student Project Hub
                     </h1>
+                    <div className="w-20 h-2 bg-[#141010] mx-auto mt-4"></div>
 
-                    <p className="text-gray-600 mt-3 text-lg">
+                    <p className="text-[#141010]/70 mt-4 text-lg font-medium">
                         Find. Collaborate. Build.
                     </p>
                 </div>
 
-                <div className="bg-white shadow-lg rounded-2xl p-6 md:p-8 max-w-lg mx-auto flex flex-col gap-5">
+                <div className="bg-white border-2 border-[#141010] shadow-[8px_8px_0_#EC0033] rounded-2xl p-6 md:p-8 max-w-lg mx-auto flex flex-col gap-5">
 
                     <input
                         type="text"
                         placeholder="Enter project name..."
                         value={projectName}
                         onChange={e => setProjectName(e.target.value)}
-                        className="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-orange-500 transition"
+                        className="w-full border-2 border-[#141010] bg-[#FAF6EE] text-[#141010] placeholder-[#141010]/50 rounded-lg p-3 focus:outline-none focus:border-[#EC0033] focus:ring-2 focus:ring-[#EC0033]/30 transition"
                     />
 
                     <textarea
@@ -264,7 +274,7 @@ function CreateProject() {
                         value={description}
                         onChange={e => setDescription(e.target.value)}
                         rows={4}
-                        className="w-full border border-gray-300 rounded-lg p-3 resize-none focus:outline-none focus:ring-2 focus:ring-orange-500 transition"
+                        className="w-full border-2 border-[#141010] bg-[#FAF6EE] text-[#141010] placeholder-[#141010]/50 rounded-lg p-3 resize-none focus:outline-none focus:border-[#EC0033] focus:ring-2 focus:ring-[#EC0033]/30 transition"
                     />
 
                     <input
@@ -272,11 +282,11 @@ function CreateProject() {
                         placeholder="Enter skill name..."
                         value={skillName}
                         onChange={e => setSkillName(e.target.value)}
-                        className="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-orange-500 transition"
+                        className="w-full border-2 border-[#141010] bg-[#FAF6EE] text-[#141010] placeholder-[#141010]/50 rounded-lg p-3 focus:outline-none focus:border-[#EC0033] focus:ring-2 focus:ring-[#EC0033]/30 transition"
                     />
 
                     <button
-                        className="bg-orange-500 text-white px-4 py-3 font-semibold shadow-sm hover:bg-orange-600 rounded-lg transition"
+                        className="bg-[#EC0033] text-white px-4 py-3 font-bold tracking-wide border-2 border-[#EC0033] rounded-lg hover:bg-[#141010] hover:border-[#141010] transition"
                         onClick={Submit}
                     >
                         Create Project
@@ -289,7 +299,7 @@ function CreateProject() {
                         placeholder="Search Project..."
                         value={searchTerm}
                         onChange={e => setSearchTerm(e.target.value)}
-                        className="bg-white w-full border border-gray-300 rounded-lg p-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-orange-500 transition"
+                        className="bg-white w-full border-2 border-[#141010] text-[#141010] placeholder-[#141010]/50 rounded-lg p-3 focus:outline-none focus:border-[#EC0033] focus:ring-2 focus:ring-[#EC0033]/30 transition"
                     />
                 </div>
 
