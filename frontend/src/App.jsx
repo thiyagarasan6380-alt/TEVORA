@@ -18,7 +18,7 @@ function App() {
     const [mobileOpen, setMobileOpen] = useState(false);
 
     return (
-        <div className="flex h-[100dvh] overflow-hidden bg-[#FAF6EE]">
+        <div className="flex h-[100dvh] overflow-hidden bg-[radial-gradient(#14101020_1px,transparent_1px)] [background-size:20px_20px]">
 
             <Sidebar
                 mobileOpen={mobileOpen}
